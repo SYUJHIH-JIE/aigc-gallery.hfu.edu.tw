@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>華梵大學 | 智慧生活科技共學平台</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css.css">
+</head>
+<body>
+    <!-- 登入與註冊介面 -->
+    <div id="auth-container" class="auth-wrapper">
+        <div class="auth-overlay"></div>
+        
+        <!-- 左上角華梵 Logo -->
+        <div class="login-top-logo">
+            <i class="fa-solid fa-leaf"></i> 華梵大學 Huafan University
+        </div>
+
+        <div class="auth-box glass-panel">
+            <div class="auth-header">
+                <h2>智慧共學平台</h2>
+                <p>Smart Learning System</p>
+            </div>
+            
+            <div id="login-form" class="auth-form">
+                <input type="text" id="login-account" placeholder="請輸入學號/帳號" class="hf-input">
+                <input type="password" id="login-pwd" placeholder="密碼" class="hf-input">
+                <div class="captcha-box">
+                    <span id="login-captcha-q" class="captcha-text">計算中...</span>
+                    <input type="number" id="login-captcha-a" placeholder="驗證碼" class="hf-input captcha-input">
+                </div>
+                <button onclick="app.login()" class="btn hf-btn-primary">安全登入</button>
+                <p class="switch-auth">新生首次使用？ <span onclick="app.toggleAuth()">立即註冊</span></p>
+            </div>
+
+            <div id="register-form" class="auth-form" style="display: none;">
+                <input type="text" id="reg-name" placeholder="真實姓名 (例: 王佩雲)" class="hf-input">
+                <input type="text" id="reg-account" placeholder="設定學號 / 帳號" class="hf-input">
+                <input type="password" id="reg-pwd" placeholder="設定密碼" class="hf-input">
+                <div class="captcha-box">
+                    <span id="reg-captcha-q" class="captcha-text">計算中...</span>
+                    <input type="number" id="reg-captcha-a" placeholder="驗證碼" class="hf-input captcha-input">
+                </div>
+                <button onclick="app.register()" class="btn hf-btn-primary">建立帳號</button>
+                <p class="switch-auth">已有帳號？ <span onclick="app.toggleAuth()">返回登入</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 系統主畫面 -->
+    <div id="app-container" class="app-wrapper" style="display: none;">
+        <nav class="sidebar glass-panel">
+            <div class="logo">
+                <i class="fa-solid fa-leaf hf-gold-text"></i>
+                <div class="logo-text">
+                    <h2>華梵大學</h2>
+                    <small>智慧生活科技學系</small>
+                </div>
+            </div>
+            <ul class="menu">
+                <li class="active" data-target="dashboard"><i class="fa-solid fa-house"></i> 學習戰情室</li>
+                <li data-target="ir-analysis"><i class="fa-solid fa-chart-pie"></i> IR 成效數據分析</li>
+                <li data-target="flashcards"><i class="fa-solid fa-layer-group"></i> 智慧圖解語彙庫</li>
+                <li data-target="dialogues"><i class="fa-solid fa-comments"></i> 情境模擬與測驗</li>
+                <li data-target="ai-translator"><i class="fa-solid fa-language"></i> AI 翻轉翻譯</li>
+                <li data-target="quiz"><i class="fa-solid fa-pen-nib"></i> 綜合知識檢核</li>
+                <li data-target="resources"><i class="fa-solid fa-book-bookmark"></i> 檢定學習資源庫</li>
+                <li data-target="team"><i class="fa-solid fa-users-gear"></i> 關於本系統</li>
+            </ul>
+            <div class="user-profile">
+                <div class="avatar"><i class="fa-solid fa-user-graduate"></i></div>
+                <div class="user-info">
+                    <span id="display-name">Student</span>
+                    <small onclick="app.logout()" class="logout-btn">登出系統 <i class="fa-solid fa-right-from-bracket"></i></small>
+                </div>
+            </div>
+        </nav>
+
+        <main class="content">
+            <header class="top-header">
+                <h1>英文學習網站建置之研究</h1>
+                <p>結合校務研究 (IR) 數據分析，提供跨域、跨世代的數位共學指標平台</p>
+            </header>
+
+            <!-- 1. 學習戰情室 -->
+            <section id="dashboard" class="page-section active-section">
+                <h2 class="section-title">學習歷程總覽</h2>
+                <div class="dashboard-cards">
+                    <div class="stat-card glass-panel">
+                        <i class="fa-solid fa-fire hf-red-text"></i>
+                        <div class="stat-info">
+                            <h3>累積學習天數</h3>
+                            <div class="stat-number" id="stat-days">1 <small>天</small></div>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <i class="fa-solid fa-book-open hf-gold-text"></i>
+                        <div class="stat-info">
+                            <h3>語彙庫掌握度</h3>
+                            <div class="stat-number" id="stat-cards">0 <small>字</small></div>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <i class="fa-solid fa-star hf-gold-text"></i>
+                        <div class="stat-info">
+                            <h3>測驗最高分</h3>
+                            <div class="stat-number" id="stat-score">0 <small>分</small></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="history-box glass-panel mt-2">
+                    <h3><i class="fa-solid fa-clock-rotate-left"></i> 最新學習軌跡</h3>
+                    <ul id="history-log" class="history-list"></ul>
+                </div>
+            </section>
+
+            <!-- 2. IR 成效數據分析 (Power BI 風格) -->
+            <section id="ir-analysis" class="page-section">
+                <h2 class="section-title">校務研究 (IR) 個人化學習成效儀表板</h2>
+                <div class="ir-dashboard">
+                    <div class="ir-box glass-panel power-bi-card">
+                        <h3 class="bi-title">核心能力指標矩陣</h3>
+                        <div class="ir-charts">
+                            <div class="chart-row">
+                                <span class="chart-label">字彙記憶力 (Vocabulary)</span>
+                                <div class="progress-bar-bg"><div class="progress-bar-fill" id="bar-vocab" style="width: 0%;">0%</div></div>
+                            </div>
+                            <div class="chart-row">
+                                <span class="chart-label">片語應用力 (Phrases)</span>
+                                <div class="progress-bar-bg"><div class="progress-bar-fill" id="bar-phrase" style="width: 0%; background: var(--hf-gold);">0%</div></div>
+                            </div>
+                            <div class="chart-row">
+                                <span class="chart-label">情境理解力 (Comprehension)</span>
+                                <div class="progress-bar-bg"><div class="progress-bar-fill" id="bar-comp" style="width: 0%; background: #2c3e50;">0%</div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ir-box glass-panel power-bi-card">
+                        <h3 class="bi-title">大數據學習建議</h3>
+                        <div class="ai-advisor">
+                            <i class="fa-solid fa-microchip hf-gold-text" style="font-size: 2rem; margin-bottom: 15px;"></i>
+                            <p id="ir-advice" style="font-size: 1.1rem;">分析數據載入中...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. 檢定語彙與片語庫 -->
+            <section id="flashcards" class="page-section">
+                <h2 class="section-title">智慧圖解語彙庫 (TOEIC / TOEFL / IELTS / 壯世代 / 佛教藝術)</h2>
+                <div class="flashcard-container" id="flashcard">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front glass-panel">
+                            <span class="tag" id="word-tag">載入中...</span>
+                            <h2 id="word-en" class="serif-text" style="font-size: 2.5rem;">Loading</h2>
+                            <!-- 真實圖片對應 -->
+                            <img id="word-img" src="" alt="vocabulary image" class="flashcard-img">
+                            <p class="hint-text"><i class="fa-solid fa-hand-pointer"></i> 點擊翻轉查看深度解析與例句</p>
+                        </div>
+                        <div class="flashcard-back glass-panel hf-gradient">
+                            <h2 id="word-ch" class="serif-text">載入中</h2>
+                            <p id="word-desc" style="font-size: 1.1rem; line-height: 1.8; text-align: left; padding: 0 20px;">資料庫連線中...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="controls">
+                    <button onclick="app.prevCard()" class="btn hf-btn-outline"><i class="fa-solid fa-angle-left"></i> 上一個</button>
+                    <button onclick="app.nextCard()" class="btn hf-btn-primary">下一個 <i class="fa-solid fa-angle-right"></i></button>
+                </div>
+            </section>
+
+            <!-- 4. 實戰情境對話與測驗 (動態題庫版) -->
+            <section id="dialogues" class="page-section">
+                <h2 class="section-title">情境模擬與應用測驗</h2>
+                <div class="dialogue-box glass-panel">
+                    <div class="dialogue-header">
+                        <h3 id="scenario-title" class="hf-gold-text"><i class="fa-solid fa-comments"></i> 載入中...</h3>
+                        <p id="scenario-desc">學習不同情境下的精準表達與字彙應用。</p>
+                    </div>
+                    
+                    <div class="chat-container" id="chat-container">
+                        <!-- 對話內容將由 JS 動態生成 -->
+                    </div>
+                    
+                    <div class="dialogue-quiz mt-2">
+                        <h4 style="color: var(--hf-red); font-size: 1.2rem; margin-bottom: 15px;"><i class="fa-solid fa-file-signature"></i> 情境測驗 (Comprehension Check)</h4>
+                        <p id="scenario-question" style="font-weight: bold; margin-bottom: 10px; font-size: 1.1rem;"></p>
+                        <div class="options-grid" id="dialogue-options">
+                            <!-- 選項將由 JS 動態生成 -->
+                        </div>
+                        <div id="scenario-feedback" style="margin-top: 15px; font-weight: bold; display: none;"></div>
+                        
+                        <button onclick="app.loadNextScenario()" class="btn hf-btn-primary mt-2" style="width: auto; margin-top: 20px;">
+                            <i class="fa-solid fa-forward-step"></i> 載入下一個情境
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. AI 翻轉翻譯與圖解 -->
+            <section id="ai-translator" class="page-section">
+                <h2 class="section-title">AI 翻轉翻譯與情境生成</h2>
+                <div class="ai-box glass-panel">
+                    <p style="font-size: 1.1rem; margin-bottom: 20px;">遇到不懂的生字或長句？讓 AI 教授為您生成專屬的「翻轉記憶圖卡」與考點分析。</p>
+                    <div class="input-group">
+                        <input type="text" id="ai-input" class="hf-input" placeholder="例如：Enlightenment (啟發/開悟) 或 Retaliate (報復)..." style="font-size: 1.1rem;">
+                        <button onclick="app.generateAI()" class="btn hf-btn-primary" style="font-size: 1.1rem;"><i class="fa-solid fa-wand-magic-sparkles"></i> 智慧解析生成</button>
+                    </div>
+                    <div id="ai-result-area" style="display: none; margin-top: 2rem;">
+                        <div class="flashcard-container" id="ai-flashcard">
+                            <div class="flashcard-inner">
+                                <div class="flashcard-front glass-panel">
+                                    <span class="tag hf-gold-bg">AIGC 智能運算</span>
+                                    <h2 id="ai-word-front" class="serif-text" style="font-size: 2.2rem; margin-top: 20px;"></h2>
+                                    <p class="hint-text"><i class="fa-solid fa-hand-pointer"></i> 點擊翻轉查看詳解</p>
+                                </div>
+                                <div class="flashcard-back glass-panel hf-gradient" style="overflow-y: auto;">
+                                    <div id="ai-content-back"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. 知識檢核測驗 -->
+            <section id="quiz" class="page-section">
+                <h2 class="section-title">綜合知識檢核</h2>
+                <div class="quiz-box glass-panel">
+                    <div id="quiz-start">
+                        <i class="fa-solid fa-graduation-cap" style="font-size: 4rem; color: var(--hf-gold); margin-bottom: 1rem;"></i>
+                        <h3 style="font-size: 1.5rem; margin-bottom: 10px;">總合實力測驗</h3>
+                        <p style="font-size: 1.1rem;">系統將從海量題庫中抽取涵蓋檢定、生活與專業領域的字彙，成績將納入 IR 數據分析。</p>
+                        <button onclick="app.startQuiz()" class="btn hf-btn-primary mt-2" style="max-width: 250px; font-size: 1.1rem;">開始測驗</button>
+                    </div>
+                    <div id="quiz-content" style="display: none;">
+                        <h3 id="quiz-q" class="serif-text" style="font-size: 1.8rem; margin-bottom: 2rem;"></h3>
+                        <div class="options-grid" id="quiz-options"></div>
+                    </div>
+                    <div id="quiz-result" style="display: none;">
+                        <h3 class="serif-text hf-red-text">測驗完成！</h3>
+                        <div class="stat-number" id="quiz-final-score" style="font-size: 5rem; margin: 1rem 0;">100</div>
+                        <button onclick="app.startQuiz()" class="btn hf-btn-primary" style="max-width: 250px;">再次挑戰</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. 檢定學習資源庫 (已修復華梵語言中心網址) -->
+            <section id="resources" class="page-section">
+                <h2 class="section-title">學習資源擴充庫</h2>
+                <div class="resource-grid">
+                    <a href="https://www.toeic.com.tw/" target="_blank" class="resource-card glass-panel">
+                        <i class="fa-solid fa-headphones hf-red-text"></i>
+                        <h3>TOEIC 官方測驗網</h3>
+                        <p>查詢最新考期、報名資訊與官方模擬試題。</p>
+                    </a>
+                    <a href="https://www.ielts.org/" target="_blank" class="resource-card glass-panel">
+                        <i class="fa-solid fa-earth-americas hf-red-text"></i>
+                        <h3>IELTS 雅思官方</h3>
+                        <p>全球認可的英語測驗，掌握留學與移民門檻。</p>
+                    </a>
+                    <a href="https://www.ted.com/talks" target="_blank" class="resource-card glass-panel">
+                        <i class="fa-solid fa-microphone-lines hf-red-text"></i>
+                        <h3>TED Talks 演講</h3>
+                        <p>透過各領域專家的優質演講，訓練高階英聽素養。</p>
+                    </a>
+                    <a href="https://tw.voicetube.com/" target="_blank" class="resource-card glass-panel">
+                        <i class="fa-solid fa-video hf-red-text"></i>
+                        <h3>VoiceTube 影音</h3>
+                        <p>看影片學英文，提供中英雙字幕，掌握道地發音。</p>
+                    </a>
+                    <a href="https://www.bbc.co.uk/learningenglish/" target="_blank" class="resource-card glass-panel">
+                        <i class="fa-solid fa-landmark hf-red-text"></i>
+                        <h3>BBC Learning</h3>
+                        <p>權威的英國廣播公司教學網，提供豐富雅思教材。</p>
+                    </a>
+                    <a href="https://hfulc.hfu.edu.tw/news/news.php?class=101" target="_blank" class="resource-card glass-panel">
+                        <i class="fa-solid fa-comments hf-gold-text" style="font-size: 3.5rem;"></i>
+                        <h3 style="color: var(--hf-gold); font-size: 1.4rem;">華梵大學語言中心</h3>
+                        <p>預約校內資源，提升實戰對話與寫作能力。</p>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 8. 製作團隊 (更換為女大學生圖片、刪除製作二字) -->
+            <section id="team" class="page-section">
+                <h2 class="section-title">關於本系統</h2>
+                <div class="team-box glass-panel">
+                    <div class="team-profile">
+                        <div class="team-avatar-img">
+                            <!-- 替換為真實、具備學術氣質的女大學生圖片 -->
+                            <img src="https://images.unsplash.com/photo-1517365830460-955ce3ccd263?auto=format&fit=crop&w=400&q=80" alt="王佩雲">
+                        </div>
+                        <div>
+                            <h3 class="serif-text hf-red-text" style="font-size: 2rem;">王佩雲 同學</h3>
+                            <p style="color: var(--hf-gold); font-weight: bold; margin: 5px 0; font-size: 1.1rem;">華梵大學 智慧生活科技學系</p>
+                            <p style="margin-top: 15px; line-height: 1.8; text-align: justify; color: var(--text-dark); font-size: 1.05rem;">
+                                本系統為《創新共學特色人才養成計畫》之核心開發成果。採用現代化 SPA 單頁應用程式架構，完美捨棄厚重的後端資料庫，透過前端技術與 LocalStorage 實現輕量級的跨世代學習歷程追蹤。<br><br>
+                                平台整合了「多益/雅思/托福海量語彙庫」、「校務研究 (IR) 數據分析」與「AIGC 數位圖解藝廊」，內容涵蓋商務、生活，甚至融入佛教藝術與壯世代學習需求。展現了華梵大學跨領域數位科技與外語學習的深度結合，期許能成為全校師生長久使用的新指標平台。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="JavaScript.js"></script>
+</body>
+</html>
